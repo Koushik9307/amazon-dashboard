@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Shoes Page</title>
+  <style>
+    body {
+      font-family: Arial;
+      background:#f4f4f4;
+      margin:0;
+      padding:20px;
+      text-align:center;
+    }
+
+    .container {
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .card {
+      background:white;
+      width:250px;
+      padding:20px;
+      border-radius:10px;
+      box-shadow:0 0 10px gray;
+    }
+
+    img {
+      width:100%;
+      border-radius:10px;
+    }
+
+    .price {
+      color:green;
+      font-weight:bold;
+      margin:10px 0;
+    }
+
+    .btn {
+      padding:8px 15px;
+      background:blue;
+      color:white;
+      text-decoration:none;
+      display:inline-block;
+      margin-top:10px;
+    }
+
+    .top {
+      margin-bottom:20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top">
+    <h2>Welcome <%= user.username %> 👟</h2>
+    <a href="/dashboard" class="btn">Back to Dashboard</a>
+  </div>
+
+  <div class="container">
+    <% shoes.forEach(function(shoe){ %>
+      <div class="card">
+        <img src="<%= shoe.image %>" alt="shoe">
+        <h3><%= shoe.name %></h3>
+        <p class="price">₹ <%= shoe.price %></p>
+        <button class="btn">Buy Now</button>
+      </div>
+    <% }) %>
+  </div>
+
+</body>
+</html>
